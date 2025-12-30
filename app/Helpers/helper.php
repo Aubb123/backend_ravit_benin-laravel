@@ -193,7 +193,8 @@ if (!function_exists('getProductWeightedPurchasePriceInPack')) {
 if (!function_exists('get_mobileDomains')) {
     function get_mobileDomains()
     {
-        $domains = 'http://127.0.0.1:8000/';
+        // $domains = 'http://127.0.0.1:8000/';
+        $domains = 'https://mobile.ravit.bj/';
         return $domains;
     }
 }
