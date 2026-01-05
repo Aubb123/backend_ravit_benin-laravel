@@ -11,7 +11,7 @@
             
             <!-- Option 2: Focus sur l'affiliation -->
             
-            <h4 class="main-heading color-black">Ravitaille-toi et paie plus tard</h4>
+            <h4 class="main-heading color-black">Ravitailles-toi et paies plus tard</h4>
             <p class="paragraph"><span>RaviT<sup></sup></span> te propose des packs alimentaires de qualité à crédit, avec un programme partenaire généreux. Commande, parraine tes proches et profite de récompenses exclusives.</p>
           
             
@@ -398,7 +398,7 @@
                 <h6> {{ $pack->products->count() }} Produit(s) </h6>
                 <div class="list">
                   <ul>
-                    @foreach($pack->products as $product)
+                    @foreach($pack->products->take(3) as $product)
                       <li>{{ $product->name }}</li>
                     @endforeach
                   </ul>

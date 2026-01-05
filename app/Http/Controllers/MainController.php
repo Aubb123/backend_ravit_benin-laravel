@@ -26,7 +26,8 @@ class MainController extends Controller
         $faqs = Faq::inRandomOrder()->take(6)->get();
 
         //Récupérer 03 packs de manière aléatoire
-        $packs = Pack::inRandomOrder()->take(3)->get();
+        // $packs = Pack::inRandomOrder()->take(3)->get();
+        $packs = Pack::orderBy('id', 'asc')->take(3)->get();
 
         return view('frontend/pages/index', compact('faqs', 'packs'));
     }
