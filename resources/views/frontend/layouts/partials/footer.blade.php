@@ -70,7 +70,7 @@
                     <a href="{{ route('login') }}" target="_blank" rel="noopener noreferrer">Se connecter</a>
                 @endguest
                 @auth() 
-                    @if(auth()->user()->role_id === 1)
+                    @if(auth()->user()->role_id === 1 || auth()->user()->role_id === 6)
                         <a href="{{ route('backend.index') }}" target="_blank" rel="noopener noreferrer">Dashboard admin</a>
                     @endif
                     @if(auth()->user()->role_id === 5)

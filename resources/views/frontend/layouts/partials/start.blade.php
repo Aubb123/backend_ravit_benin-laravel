@@ -13,6 +13,9 @@
   <link rel="stylesheet" href="{{ asset(getEnvFolder() . 'frontend/assets/css/all.min.css') }}">
   <link rel="stylesheet" href="{{ asset(getEnvFolder() . 'frontend/assets/css/swiper-bundle.min.css') }}">
   <link rel="stylesheet" href="{{ asset(getEnvFolder() . 'frontend/assets/css/style.css') }}">
+
+  <link rel="stylesheet" href="{{ asset(getEnvFolder() . 'backend/sweetalert2/dist/sweetalert2.min.css')}}">
+  <script src="{{ asset(getEnvFolder() . 'backend/sweetalert2/dist/sweetalert2.all.min.js')}}"> </script>
     
   @yield('style')
   

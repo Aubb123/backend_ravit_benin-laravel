@@ -1,4 +1,4 @@
-@extends('frontend.layouts.app')
+@extends('frontend/layouts/app')
 
 
 @section('content')
@@ -18,29 +18,52 @@
             <div class="download-buttons">
 
               <center>
-                <a href="{{ asset(getEnvFolder() . 'others/download/ravit.apk') }}" class="apple-store m-1">
+                <a href="https://mobile.ravit.bj/" target="_blank" class="apple-store m-1">
                   <div class="button-content">
-                    <h6><span>TÉLÉCHARGER</span></h6>
+                    <h6><span>Aller sur : le site web</span></h6>
                   </div>
                 </a>
               </center>
 
               <br>
+                
+                <a href="{{ asset(getEnvFolder() . 'others/download/ravit.apk') }}" class="google-play" style="#">
+                  <div class="button-content">
+                    <h6>
+                      <span>TÉLÉCHARGER</span>
+                      <div style="display: flex; justify-content: center;">
+                        <u>(android)</u>
+                      </div>
+                    </h6>
+                  </div>
+                </a>
 
-              <a href="#" class="google-play" style="#">
-                <i class="fab fa-google-play"></i>
-                <div class="button-content">
-                  <h6>TÉLÉCHARGER SUR <span>Google Play</span></h6>
-                </div>
-              </a>
-              <a href="https://mobile.ravit.bj/" target="_blank" class="apple-store">
-                <i class="fab fa-apple"></i>
-                <div class="button-content">
-                  <h6>TÉLÉCHARGER SUR <span>App Store</span></h6>
-                </div>
-              </a>
+                <a href="{{ route('download.ios') }}" class="google-play" style="#">
+                  <div class="button-content">
+                    <h6>
+                      <span>TÉLÉCHARGER</span>
+                      <div style="display: flex; justify-content: center;">
+                        <u>(ios)</u>
+                      </div>
+                    </h6>
+                  </div>
+                </a>
+
+              {{--
+                <a href="#" class="google-play" style="#">
+                  <i class="fab fa-google-play"></i>
+                  <div class="button-content">
+                    <h6>TÉLÉCHARGER SUR <span>Google Play</span></h6>
+                  </div>
+                </a>
+                <a href="https://mobile.ravit.bj/" target="_blank" class="apple-store">
+                  <i class="fab fa-apple"></i>
+                  <div class="button-content">
+                    <h6>TÉLÉCHARGER SUR <span>App Store</span></h6>
+                  </div>
+                </a>
+              --}}
               
-
             </div>
           </div>
           <div class="col-lg-6 order-1 order-lg-2">

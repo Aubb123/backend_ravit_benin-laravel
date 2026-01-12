@@ -42,6 +42,8 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
     Route::controller(MainController::class)->group(function () {
         Route::get('/', 'frontend_index')->name('frontend.index');
         Route::get('/dashboard', 'dashboard')->name('dashboard');
+        // Route download app mobile ios
+        Route::get('/download/ios', 'download_ios')->name('download.ios');
     });
 
 
@@ -53,7 +55,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
     ////////////////////////////////////////// Route backend ///////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////// Route backend ///////////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////// Route backend ///////////////////////////////
-    Route::middleware('auth', 'checkUserRole:1,2')->group(function () {
+    Route::middleware('auth', 'checkUserRole:1,2,6')->group(function () {
 
         // Start Route mains 
         Route::controller(MainController::class)->group(function () {
@@ -70,7 +72,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/index', 'backend_roles_index')->name('backend.roles.index');
                 Route::get('/show/{token}', 'backend_roles_show')->name('backend.roles.show');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::get('/edit/{token}', 'backend_roles_edit')->name('backend.roles.edit');
                     Route::put('/update/{token}', 'backend_roles_update')->name('backend.roles.update');
                 });
@@ -90,7 +92,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/show/{token}', 'backend_users_show')->name('backend.users.show');
                 Route::get('/edit/{token}', 'backend_users_edit')->name('backend.users.edit');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::put('/update/{token}', 'backend_users_update')->name('backend.users.update');
                     Route::delete('/destroy/{token}', 'backend_users_destroy')->name('backend.users.destroy');
                 });        
@@ -128,7 +130,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_faqs_edit')->name('backend.faqs.edit');
                 Route::put('/update/{token}', 'backend_faqs_update')->name('backend.faqs.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_faqs_destroy')->name('backend.faqs.destroy');
                 });  
             });
@@ -145,7 +147,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_categories_edit')->name('backend.categories.edit');
                 Route::put('/update/{token}', 'backend_categories_update')->name('backend.categories.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_categories_destroy')->name('backend.categories.destroy');
                 });        
                 // ...
@@ -166,7 +168,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_tags_edit')->name('backend.tags.edit');
                 Route::put('/update/{token}', 'backend_tags_update')->name('backend.tags.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_tags_destroy')->name('backend.tags.destroy');
                 });        
                 // ...
@@ -186,7 +188,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_blogs_edit')->name('backend.blogs.edit');
                 Route::put('/update/{token}', 'backend_blogs_update')->name('backend.blogs.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_blogs_destroy')->name('backend.blogs.destroy');
                 });  
                 // ...
@@ -204,7 +206,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/show/{token}', 'backend_comments_show')->name('backend.comments.show');
                 Route::put('/update/{token}', 'backend_comments_update')->name('backend.comments.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_comments_destroy')->name('backend.comments.destroy');
                 });        
                 // ...
@@ -221,7 +223,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/show/{token}', 'backend_replies_show')->name('backend.replies.show');
                 Route::put('/update/{token}', 'backend_replies_update')->name('backend.replies.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_replies_destroy')->name('backend.replies.destroy');
                 });        
             });
@@ -233,7 +235,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
             Route::controller(SubscribeController::class)->group(function () {
                 Route::get('/index', 'backend_subscribes_index')->name('backend.subscribes.index');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::get('/edit/{token}', 'backend_subscribes_edit')->name('backend.subscribes.edit');
                     Route::put('/update/{token}', 'backend_subscribes_update')->name('backend.subscribes.update');
                     Route::delete('/destroy/{token}', 'backend_subscribes_destroy')->name('backend.subscribes.destroy');
@@ -257,7 +259,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/index', 'backend_contacts_index')->name('backend.contacts.index');
                 Route::get('/show/{token}', 'backend_contacts_show')->name('backend.contacts.show');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_contacts_destroy')->name('backend.contacts.destroy');
                 });        
             });
@@ -274,7 +276,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_suppliers_edit')->name('backend.suppliers.edit');
                 Route::put('/update/{token}', 'backend_suppliers_update')->name('backend.suppliers.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_suppliers_destroy')->name('backend.suppliers.destroy');
                 });    
                 // ...
@@ -294,7 +296,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_products_edit')->name('backend.products.edit');
                 Route::put('/update/{token}', 'backend_products_update')->name('backend.products.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_products_destroy')->name('backend.products.destroy');
                 });        
                 // ...
@@ -314,7 +316,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_packs_edit')->name('backend.packs.edit');
                 Route::put('/update/{token}', 'backend_packs_update')->name('backend.packs.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_packs_destroy')->name('backend.packs.destroy');
                 });   
                 // ...
@@ -332,7 +334,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_payment_methods_edit')->name('backend.payment_methods.edit');
                 Route::put('/update/{token}', 'backend_payment_methods_update')->name('backend.payment_methods.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_payment_methods_destroy')->name('backend.payment_methods.destroy');
                 });   
                 // ...
@@ -372,7 +374,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_transactions_edit')->name('backend.transactions.edit');
                 Route::put('/update/{token}', 'backend_transactions_update')->name('backend.transactions.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_transactions_destroy')->name('backend.transactions.destroy');
                 });  
             });
@@ -387,7 +389,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_orderDeliveries_edit')->name('backend.orderDeliveries.edit');
                 Route::put('/update/{token}', 'backend_orderDeliveries_update')->name('backend.orderDeliveries.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::put('/updateStatus/{token}', 'backend_orderDeliveries_updateStatus')->name('backend.orderDeliveries.updateStatus');
                     Route::delete('/destroy/{token}', 'backend_orderDeliveries_destroy')->name('backend.orderDeliveries.destroy');
                 });  
@@ -403,7 +405,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                 Route::get('/edit/{token}', 'backend_deliveries_edit')->name('backend.deliveries.edit');
                 Route::put('/update/{token}', 'backend_deliveries_update')->name('backend.deliveries.update');
                 //Réserver uniquement aux Admins(1)
-                Route::middleware(['checkUserRole:1'])->group(function () {
+                Route::middleware(['checkUserRole:1,6'])->group(function () {
                     Route::delete('/destroy/{token}', 'backend_deliveries_destroy')->name('backend.deliveries.destroy');
                 });  
             });
@@ -480,7 +482,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                         Route::get('/edit/{token}', 'backend_rewards_edit')->name('backend.rewards.edit');
                         Route::put('/update/{token}', 'backend_rewards_update')->name('backend.rewards.update');
                         //Réserver uniquement aux Admins(1)
-                        Route::middleware(['checkUserRole:1'])->group(function () {
+                        Route::middleware(['checkUserRole:1,6'])->group(function () {
                             Route::delete('/destroy/{token}', 'backend_rewards_destroy')->name('backend.rewards.destroy');
                         });  
                         // ...
@@ -498,7 +500,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
                         Route::get('/edit/{token}', 'backend_claims_edit')->name('backend.claims.edit');
                         Route::put('/update/{token}', 'backend_claims_update')->name('backend.claims.update');
                         //Réserver uniquement aux Admins(1)
-                        Route::middleware(['checkUserRole:1'])->group(function () {
+                        Route::middleware(['checkUserRole:1,6'])->group(function () {
                             Route::delete('/destroy/{token}', 'backend_claims_destroy')->name('backend.claims.destroy');
                         });  
                     });

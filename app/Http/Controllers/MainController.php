@@ -43,6 +43,16 @@ class MainController extends Controller
         return view('frontend/pages/index', compact('faqs', 'packs'));
     }
 
+    public function download_ios(): RedirectResponse
+    {  
+        // Version ios n'ont disponible pour le moment
+        return redirect()->back()->with('info', "La version iOS n'est pas encore disponible pour le moment, mais en attendant sa sortie, vous pouvez utiliser notre site web mobile, l'équivalent de l'application iOS accessible à l'adresse suivante : https://mobile.ravit.bj/");
+
+
+        // Rediriger vers la page de téléchargement de l'application iOS sur l'App Store
+        // return redirect('https://apps.apple.com/app/ravit/id6444937351');
+    }
+
     // Fonction backend ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
     ///////////////////// Fonction backend ////////////////////////////////////////////////////////////////////////////////////////////
     ////////////////////////////////////////// Fonction backend ///////////////////////////////////////////////////////////////////////
