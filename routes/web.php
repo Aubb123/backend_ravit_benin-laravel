@@ -1,37 +1,36 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\FaqController;
-use App\Http\Controllers\LogController;
-use App\Http\Controllers\TagController;
+use App\Http\Controllers\AccountDeletionRequestController;
+use App\Http\Controllers\BecomeFinancierController;
 use App\Http\Controllers\BlogController;
-use App\Http\Controllers\MainController;
-use App\Http\Controllers\PackController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\TypeController;
-use App\Http\Controllers\UserController;
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ClaimController;
-use App\Http\Controllers\OrderController;
-use App\Http\Controllers\ReplyController;
-use App\Http\Controllers\RewardController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ContactController;
-use App\Http\Controllers\DepositController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\DistrictController;
-use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\DeliverieController;
-use App\Http\Controllers\SubscribeController;
-use App\Http\Controllers\WithdrawalController;
-use App\Http\Controllers\TransactionController;
-use App\Http\Controllers\OrderCanceledController;
-use App\Http\Controllers\PaymentMethodController;
-use App\Http\Controllers\OrderDeliverieController;
-use App\Http\Controllers\BecomeFinancierController;
+use App\Http\Controllers\DepositController;
+use App\Http\Controllers\DistrictController;
+use App\Http\Controllers\FaqController;
 use App\Http\Controllers\FreeDeliveryDayController;
+use App\Http\Controllers\LogController;
+use App\Http\Controllers\MainController;
 use App\Http\Controllers\MerchantApplicationController;
+use App\Http\Controllers\OrderCanceledController;
+use App\Http\Controllers\OrderController;
+use App\Http\Controllers\OrderDeliverieController;
+use App\Http\Controllers\PackController;
+use App\Http\Controllers\PaymentMethodController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ReplyController;
+use App\Http\Controllers\RewardController;
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\SubscribeController;
+use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\TagController;
+use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\WithdrawalController;
+use Illuminate\Support\Facades\Route;
 
 Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpiredOrders', 'emailAlertMiddleware')->group(function () {
     // Route frontend ///////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -46,6 +45,12 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
         Route::get('/download/ios', 'download_ios')->name('download.ios');
     });
 
+    Route::controller(AccountDeletionRequestController::class)->group(function () {
+        Route::get('/index', 'frontend_delete_account_index')->name('frontend.delete_account.index');
+        Route::post('/store', 'frontend_delete_account_store')->name('frontend.delete_account.store');
+        Route::get('/deletion/verify', 'frontend_account_deletion_verify')->name('frontend.account.deletion.verify');
+        Route::post('/deletion/verify', 'frontend_account_deletion_verify_post')->name('frontend.account.deletion.verify.post');
+    });
 
 
 

@@ -3,7 +3,7 @@
     <div class="footer__wrapper">
         <div class="container">
         <div class="row">
-            <div class="col-lg-8">
+            <div class="col-lg-6">
                 <div class="footer__info">
                     <div class="footer__info--logo">
                         <img style="height: 30px;" src="{{ asset(getEnvFolder() . 'frontend/assets/images/footer-logo.png') }}" alt="image">
@@ -23,28 +23,31 @@
                     </div>
                 </div>
             </div>
-            <div class="col-lg-4">
+
+            <div class="col-lg-3">
                 <div class="footer__content-wrapper">
-                    {{--<div class="footer__list">
-                        <ul>
-                            <li>Découvrir</li>
-                            <li><a href="#about">À propos</a></li>
-                            <li><a href="#packs">Nos Packs</a></li>
-                            <li><a href="#affiliation">Programme d'Affiliation</a></li>
-                            <li><a href="#testimonials">Témoignages</a></li>
-                            <li><a href="#how-it-works">Comment ça marche</a></li>
-                        </ul>
-                    </div>
+                    
                     <div class="footer__list">
                         <ul>
-                            <li>Support</li>
-                            <li><a href="#faq">FAQ</a></li>
-                            <li><a href="#privacy">Politique de Confidentialité</a></li>
-                            <li><a href="#support">Aide & Support</a></li>
-                            <li><a href="#terms">Conditions d'Utilisation</a></li>
-                            <li><a href="#contact">Nous Contacter</a></li>
+                            <li>Découvrir</li>
+                            <li><a href="{{ route('frontend.index') }}">Accueil</a></li>
+                            <li><a href="#video">Vidéo</a></li>
+                            <li><a href="#feature">Fonctionnalités</a></li>
+                            <li><a href="#feedback">Témoignages</a></li>
+                            <li><a href="#faq">FAQs</a></li>
+                            <li><a href="#pricing">Packs</a></li>
+                            <li><a href="#download">Télécharger</a></li>
+                            <li><a href="{{ route('frontend.delete_account.index') }}">Suppression de compte</a></li>
                         </ul>
-                    </div>--}}
+                    </div>
+
+                </div>
+            </div>
+
+
+            <div class="col-lg-3">
+                <div class="footer__content-wrapper">
+                    
                     <div class="download-buttons">
                         <h5>Télécharger l'App</h5>
                         <a href="#" class="google-play">
