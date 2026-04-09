@@ -46,7 +46,7 @@ Route::middleware('verifiedUserEmailIsConfirm', 'verifyUserAccount', 'checkExpir
     });
 
     Route::controller(AccountDeletionRequestController::class)->group(function () {
-        Route::get('/index', 'frontend_delete_account_index')->name('frontend.delete_account.index');
+        Route::get('/delete/account', 'frontend_delete_account_index')->name('frontend.delete_account.index');
         Route::post('/store', 'frontend_delete_account_store')->name('frontend.delete_account.store');
         Route::get('/deletion/verify', 'frontend_account_deletion_verify')->name('frontend.account.deletion.verify');
         Route::post('/deletion/verify', 'frontend_account_deletion_verify_post')->name('frontend.account.deletion.verify.post');
